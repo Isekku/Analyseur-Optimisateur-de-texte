@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 
 import Analyseur.utils.Pair;
 
-public class CorpusAnalyser {
+public class CorpusAnalyser implements CorpusAnalyserInterface{
     
     public final String name;
     public final ConcurrentHashMap<String, Integer> occurences;
@@ -16,6 +16,7 @@ public class CorpusAnalyser {
         occurences = new ConcurrentHashMap<>();
     }
 
+    @Override
     public void addOccurence(String a){
         occurences.merge(a, 1, Integer::sum);
     }
@@ -33,7 +34,7 @@ public class CorpusAnalyser {
         return (contain == 0) || (contain == 1 && s.length() <= 2);
     }
 
-
+    @Override
     public List<Pair<String, Integer>> filteredList(){
         CopyOnWriteArrayList<Pair<String, Integer>> l = new CopyOnWriteArrayList<>();
         occurences.forEach((x,y) -> l.add(new Pair<>(x, y)));
@@ -46,7 +47,7 @@ public class CorpusAnalyser {
         return l2;
     }
 
-
+    @Override
     public void print(){
         List<Pair<String, Integer>> l = filteredList();
         l.sort((p1, p2) -> Integer.compare(p2.getValue(), p1.getValue()));
