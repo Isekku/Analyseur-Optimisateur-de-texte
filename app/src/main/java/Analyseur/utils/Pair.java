@@ -1,4 +1,4 @@
-package utils;
+package Analyseur.utils;
 
 public class Pair<K, V> {
     private final K key;

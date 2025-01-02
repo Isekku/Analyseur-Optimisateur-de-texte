@@ -1,16 +1,18 @@
+package Analyseur;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
-import utils.Pair;
+import Analyseur.utils.Pair;
 
-public class CompteOccurence {
+public class CorpusAnalyser {
     
-
+    public final String name;
     public final ConcurrentHashMap<String, Integer> occurences;
 
-    public CompteOccurence(){
+    public CorpusAnalyser(String name){
+        this.name = name;
         occurences = new ConcurrentHashMap<>();
     }
 
@@ -32,7 +34,7 @@ public class CompteOccurence {
     }
 
 
-    public List<Pair<String, Integer>> filterList(){
+    public List<Pair<String, Integer>> filteredList(){
         CopyOnWriteArrayList<Pair<String, Integer>> l = new CopyOnWriteArrayList<>();
         occurences.forEach((x,y) -> l.add(new Pair<>(x, y)));
         List<Pair<String, Integer>> l2 = l.stream()
@@ -46,8 +48,9 @@ public class CompteOccurence {
 
 
     public void print(){
-        List<Pair<String, Integer>> l = filterList();
+        List<Pair<String, Integer>> l = filteredList();
         l.sort((p1, p2) -> Integer.compare(p2.getValue(), p1.getValue()));
+        System.out.println(name);
         l.forEach(System.out::println);
         System.out.println();
     }
