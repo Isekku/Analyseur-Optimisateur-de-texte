@@ -1,23 +1,39 @@
 package layout_evaluation;
+
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class KeyboardLayout {
 
-    protected ConcurrentHashMap<Key,Position> layout ;
+    private ConcurrentHashMap<Key, Position> layout;
 
-    public static KeyboardLayout qwerty(){
-        KeyboardLayout layout = new KeyboardLayout();
-        layout.layout = new ConcurrentHashMap<Key,Position>();
-        layout.layout.put(new Key(false, 'q'), new Position(0,0));
-        layout.layout.put(new Key(false, 'w'), new Position(0,1));
-        layout.layout.put(new Key(false, 'e'), new Position(0,2));
-        layout.layout.put(new Key(false, 'r'), new Position(0,3));
-        layout.layout.put(new Key(false, 't'), new Position(0,4));
-        layout.layout.put(new Key(false, 'y'), new Position(0,5));
-        layout.layout.put(new Key(false, 'u'), new Position(0,6));
-        layout.layout.put(new Key(false, 'i'), new Position(0,7));
-        
-        return layout;
+    // Constructeur pour initialiser la map
+    public KeyboardLayout() {
+        layout = new ConcurrentHashMap<Key, Position>();
+    }
+
+    // Méthode pour obtenir une copie de la map
+    public ConcurrentHashMap<Key, Position> getLayout() {
+        return new ConcurrentHashMap<Key, Position>(layout);
+    }
+
+
+    public void addKey(Key key, Position position) throws Exception {
+        if (layout.containsKey(key)) {
+            throw new Exception("La clé existe déjà dans la disposition.");
+        }
+        layout.compute(key, (k, v) -> {
+            for (Map.Entry<Key, Position> entry : layout.entrySet()) {
+                if (entry.getValue().equals(position)) {
+                    if (entry.getKey().shift != key.shift) {
+                        return position;
+                    } else {
+                        throw new IllegalStateException("La position est déjà occupée par une clé avec le même shift.");
+                    }
+                }
+            }
+            return position;
+        });
     }
 
 }
