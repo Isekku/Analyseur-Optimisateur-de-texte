@@ -20,8 +20,13 @@ interface LayoutEvaluatorInterface {
 
 
 
-    List<Pair<String, Integer>> filterFromLayout(List<Pair<String, Integer>> list);
+    boolean isTrigram(String s);
 
+
+    //Permet de verifier si un trigramme devient un 4gramme a cause de l'utilisation de la majuscule
+    boolean isToBigForLayout(String s,KeyboardLayout layout);
+
+    boolean isCapsLetter(char c);
 
     double evaluate(List<Pair<String, Integer>> corpusList);
 

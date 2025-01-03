@@ -5,11 +5,11 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class KeyboardLayout {
 
-    private ConcurrentHashMap<Key, Position> layout;
+    private ConcurrentHashMap<Character,Pair<Key,Position>> layout;
 
     // Constructeur pour initialiser la map
     public KeyboardLayout() {
-        layout = new ConcurrentHashMap<Key, Position>();
+        layout = new ConcurrentHashMap<Character,Pair<Key,Position>>();
     }
 
     // Méthode pour obtenir une copie de la map
@@ -18,11 +18,11 @@ public class KeyboardLayout {
     }
 
 
-    public void addKey(Key key, Position position) throws Exception {
-        if (layout.containsKey(key)) {
+    public void addKey(Character name , Position position) throws Exception {
+        if (layout.containsKey(name)) {
             throw new Exception("La clé existe déjà dans la disposition.");
         }
-        layout.compute(key, (k, v) -> {
+        layout.compute(name, (k, v) -> {
             for (Map.Entry<Key, Position> entry : layout.entrySet()) {
                 if (entry.getValue().equals(position)) {
                     if (entry.getKey().shift != key.shift) {
