@@ -1,5 +1,58 @@
-# Ignore Gradle project-specific cache directory
-.gradle
+# Fichiers et dossiers générés par Gradle
+.gradle/
+build/
 
-# Ignore Gradle build output directory
-build
+# Cache des dépendances locales
+**/out/
+**/build/
+
+# Fichiers spécifiques au système
+.DS_Store
+Thumbs.db
+
+# Fichiers de logs
+*.log
+
+# Fichiers de configuration spécifiques à l'utilisateur
+.gradle/
+.idea/
+*.iml
+
+# Fichiers Java spécifiques
+*.class
+*.jar
+*.war
+*.ear
+
+# Fichiers générés par IntelliJ IDEA/Android Studio
+*.iws
+*.ipr
+*.idb
+*.ids
+.idea/
+*.iml
+
+# Fichiers de test
+test-results/
+test-output/
+
+# Autres fichiers potentiellement sensibles
+*.key
+*.keystore
+
+# Fichiers d'environnement
+.env
+.env.*
+
+# Configuration des systèmes d'exploitation
+.vscode/
+*.swp
+*.swo
+*.bak
+*~
+
+# Fichiers générés par le plugin wrapper de Gradle
+gradle/wrapper/gradle-wrapper.jar
+gradle/wrapper/gradle-wrapper.properties
+gradlew
+gradlew.bat
