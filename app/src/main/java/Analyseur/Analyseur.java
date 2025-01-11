@@ -10,10 +10,13 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import layout.KeyboardLayout;
+import utils.Pair;
+
 public class Analyseur {
 
     public static void main(String[] args) {
-        Path repertoire = Paths.get("src/main/resources");
+        Path repertoire = Paths.get("src/main/resources/IN/corpus");
         List<Path> listeCorpus = new LinkedList<>();
         List<CorpusAnalyserInterface> listeAnalyseurs = new LinkedList<>();
 
@@ -65,5 +68,41 @@ public class Analyseur {
 
         // Afficher les résultats
         for (CorpusAnalyserInterface e : listeAnalyseurs) e.print();
+
+        
+        
+        System.out.println("========================");
+
+        
+
+        KeyboardLayout azerty = new KeyboardLayout();
+        try{
+            azerty.initializeAZERTYforMac();
+        } catch (Exception e){
+            System.err.println("Problème lors de l'initialisation du clavier AZERTY: "+e);
+        }
+
+        System.out.println(azerty.getLayout());
+        
+        UniGram unGramme = new UniGram(azerty);
+        BiGram biGramme = new BiGram(azerty);
+        ThreeGram troisGramme = new ThreeGram(azerty);
+        
+        for(int i=0;i<listeAnalyseurs.size();i++) {
+            listeAnalyseurs.get(i).print();
+            System.out.println("--------gram--------------");
+            List<Pair<String,Integer>> test = listeAnalyseurs.get(i).filteredList();
+            List<Pair<String,Integer>> tgram = troisGramme.ngram(test);
+            
+            tgram.forEach(System.out::println);
+            System.out.println("--------analyseur--------------");
+
+        }
+            
+        
+        
+        
+        
+        
     }
 }

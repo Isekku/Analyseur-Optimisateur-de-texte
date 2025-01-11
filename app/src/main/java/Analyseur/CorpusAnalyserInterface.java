@@ -2,7 +2,7 @@ package Analyseur;
 
 import java.util.List;
 
-import Analyseur.utils.Pair;
+import utils.Pair;
 
 public interface CorpusAnalyserInterface {
     void addOccurence(String a);

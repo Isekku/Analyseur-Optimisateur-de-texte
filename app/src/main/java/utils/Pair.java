@@ -1,4 +1,4 @@
-package Analyseur.utils;
+package utils;
 
 public class Pair<K, V> {
     private final K key;
@@ -19,6 +19,6 @@ public class Pair<K, V> {
 
     @Override
     public String toString() {
-        return "(" + key + ", " + value + ")";
+        return "(" + key.toString() + ", " + value.toString() + ")";
     }
 }

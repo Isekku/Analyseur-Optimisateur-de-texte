@@ -1,4 +1,4 @@
-package layout_evaluation;
+package layout.layout_evaluation;
 
 public class Position {
 
@@ -23,6 +23,9 @@ public class Position {
         return 31 * x + y;
     }
 
-
+    @Override
+    public String toString(){
+        return "("+x+","+y+")";
+    }
 }
 
