@@ -32,7 +32,6 @@ interface LayoutEvaluatorInterface {
     public boolean isRedirect(Position first,String firstname, Position second, String secondname,Position third,String thirdname);
     public boolean isSFK(Position first, Position second,Position third);
   
-    public double calculateHandBalance(Pair<String, Integer> nGrams, KeyboardLayout layout);
 
     public double uniGramIteration(Pair<String, Integer> gram);
 
@@ -41,8 +40,8 @@ interface LayoutEvaluatorInterface {
     public List<Pair<MovementType, Double>> triGramIteration(Pair<String, Integer> gram);
 
 
-    Pair<MovementType, Double> getMovementWeights();
+    Map<MovementType, Double> getMovementWeights();
 
-    void setWeight(MovementType type, double weight);
+
 
 }
