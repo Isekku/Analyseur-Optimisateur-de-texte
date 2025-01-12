@@ -15,6 +15,9 @@ import utils.Pair;
  */
 public interface CorpusAnalyserInterface {
 
+    /** Le nom du corpus. */
+    String getName();
+
     /**
      * Ajoute une occurrence pour un mot ou une chaîne donnée. Si le mot existe déjà,
      * sa fréquence est incrémentée.

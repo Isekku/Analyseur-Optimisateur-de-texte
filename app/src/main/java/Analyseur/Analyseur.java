@@ -9,6 +9,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import Analyseur.ngram.BiGram;
 import Analyseur.ngram.ThreeGram;
@@ -104,28 +105,36 @@ public class Analyseur {
         
         //ThreeGram troisGramme = new ThreeGram(azerty);
         
-        for(int i=0;i<listeAnalyseurs.size();i++) {
-            for(Pair<String, KeyboardLayoutInterface> k : layoutList){
-                System.out.println("Clavier : " + k.getKey() + ": ");
-                
-                BiGram biGramme = new BiGram(k.getValue() ,listeAnalyseurs.get(i).filteredList());
-                ThreeGram tgramme = new ThreeGram(k.getValue() ,listeAnalyseurs.get(i).filteredList());
-                UniGram uGramme = new UniGram(k.getValue() ,listeAnalyseurs.get(i).filteredList());
-                LayoutEvaluator test = new LayoutEvaluator(k.getValue());
-                
-                double finalscore = test.totalEvaluationScore(uGramme, biGramme, tgramme);
+        // Créer un ExecutorService pour gérer l'exécution parallèle
+        ExecutorService executor2 = Executors.newFixedThreadPool(10); // Le nombre de threads dépend de la capacité de ton système
 
-                System.out.println("Score pour corpus"+i+" : "+finalscore);
+        for (CorpusAnalyserInterface c : listeAnalyseurs) {
+            for (Pair<String, KeyboardLayoutInterface> k : layoutList) {
+                // Soumettre une tâche à l'exécuteur pour chaque combinaison
+                executor2.submit(() -> {
+
+                    // Créer les objets BiGram, ThreeGram et UniGram pour chaque analyseur et chaque clavier
+                    BiGram biGramme = new BiGram(k.getValue(), c.filteredList());
+                    ThreeGram tgramme = new ThreeGram(k.getValue(), c.filteredList());
+                    UniGram uGramme = new UniGram(k.getValue(), c.filteredList());
+
+                    // Créer l'évaluateur et calculer le score final
+                    LayoutEvaluator test = new LayoutEvaluator(k.getValue());
+                    double finalscore = test.totalEvaluationScore(uGramme, biGramme, tgramme);
+
+                    // Afficher le score pour le corpus actuel
+                    System.out.println("Clavier : " + k.getKey() + "\n" + "Score pour corpus " + c.getName() + " : " + finalscore + "\n");
+                });
             }
         }
 
-        
-
-            
-        
-        
-        
-        
-        
+        // Attendre la fin de toutes les tâches
+        executor2.shutdown();
+        try {
+            // Attendre que toutes les tâches se terminent avant de continuer
+            executor.awaitTermination(Long.MAX_VALUE, TimeUnit.NANOSECONDS);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 }

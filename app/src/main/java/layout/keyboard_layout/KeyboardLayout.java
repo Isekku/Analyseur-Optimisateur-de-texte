@@ -90,9 +90,6 @@ public class KeyboardLayout implements KeyboardLayoutInterface {
      */
     @Override
     public void addKey(Character name, boolean shift, boolean optional, Position position, Finger finger, boolean rest) throws Exception {
-        if (layout.containsKey(name)) {
-            System.err.println("Existe déjà:" + name);
-        }
 
         for (Map.Entry<Character, Pair<Key, Position>> entry : layout.entrySet()) {
             if (entry.getValue().getValue().equals(position)) {

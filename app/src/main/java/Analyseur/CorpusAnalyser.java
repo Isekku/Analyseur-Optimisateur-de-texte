@@ -25,6 +25,10 @@ public class CorpusAnalyser implements CorpusAnalyserInterface {
     /** Le nom du corpus. */
     public final String name;
 
+    /**Permet d'optenir le nom de du corpus */
+    @Override
+    public String getName(){return name;}
+
     /** La map concurrente qui contient les occurrences des mots ou chaînes. */
     public final ConcurrentHashMap<String, Integer> occurences;
 
@@ -130,7 +134,7 @@ public class CorpusAnalyser implements CorpusAnalyserInterface {
             for (Pair<String, Integer> entry : filteredList()) {
                 writer.write(entry.getKey() + "," + entry.getValue() + "\n");
             }
-            System.out.println("Résultats enregistrés dans " + csvFileName);
+            //System.out.println("Résultats enregistrés dans " + csvFileName);
         } catch (IOException e) {
             System.err.println("Erreur lors de l'enregistrement du fichier CSV : " + e.getMessage());
         }
