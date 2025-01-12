@@ -10,7 +10,7 @@ import utils.Pair;
  * pour une disposition donnée. Elle permet d'analyser différents types de mouvements, de calculer l'équilibre des mains et d'effectuer
  * des itérations pour les n-grams.
  */
-interface LayoutEvaluatorInterface {
+public interface LayoutEvaluatorInterface {
 
     /**
      * Enumération des différents types de mouvements qui peuvent être évalués.

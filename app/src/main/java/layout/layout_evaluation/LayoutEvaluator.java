@@ -10,7 +10,7 @@ import utils.Pair;
  * La classe LayoutEvaluator évalue les mouvements du clavier pour une disposition donnée.
  * Elle effectue des calculs pour déterminer si certaines configurations de touches ou de mouvements entre les touches respectent certaines règles.
  */
-class LayoutEvaluator implements LayoutEvaluatorInterface {
+public class LayoutEvaluator implements LayoutEvaluatorInterface {
 
     protected final KeyboardLayout keyboardLayout;
 
