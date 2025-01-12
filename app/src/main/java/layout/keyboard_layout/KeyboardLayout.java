@@ -26,6 +26,24 @@ public class KeyboardLayout implements KeyboardLayoutInterface {
     final protected Position shift;
 
     /**
+     * Retourne la position de la touche Shift.
+     * 
+     * @return La position de la touche Shift.
+     */
+    public Position getShift(){
+        return shift;
+    }
+
+    /**
+     * Retourne la position de la touche optionnelle.
+     * 
+     * @return La position de la touche optionnelle.
+     */
+    public Position getOption(){
+        return option;
+    }
+
+    /**
      * Constructeur pour initialiser la disposition du clavier.
      * 
      * @param shift La position de la touche Shift.
@@ -86,6 +104,31 @@ public class KeyboardLayout implements KeyboardLayoutInterface {
             }
         }
         layout.put(name, new Pair<>(new Key(shift, name, optional, finger, rest), position));
+    }
+
+    /**
+     * Recherche la position de repos pour un doigt donné basé sur la position spécifiée.
+     * 
+     * @param position La position actuelle de la touche.
+     * @return La position de repos pour le doigt correspondant.
+     * @throws IllegalArgumentException Si aucune position de repos n'est trouvée pour ce doigt.
+     */
+    public Position getFingerRest(Position position) {
+        for (Map.Entry<Character, Pair<Key, Position>> entry : layout.entrySet()) {
+            if (entry.getValue().getValue().equals(position)) {
+                Key key = entry.getValue().getKey();
+                Finger finger = key.getFinger();
+                
+                // Chercher la position de repos pour ce doigt
+                for (Map.Entry<Character, Pair<Key, Position>> restEntry : layout.entrySet()) {
+                    Key restKey = restEntry.getValue().getKey();
+                    if (restKey.getFinger() == finger && restKey.isRest()) {
+                        return restEntry.getValue().getValue();
+                    }
+                }
+            }
+        }
+        throw new IllegalArgumentException("Aucune position de repos trouvée pour la position : " + position);
     }
 
     /**

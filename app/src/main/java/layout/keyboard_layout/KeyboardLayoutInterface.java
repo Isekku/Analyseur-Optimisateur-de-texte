@@ -14,6 +14,29 @@ import utils.Pair;
 public interface KeyboardLayoutInterface {
 
     /**
+     * Retourne la position de la touche Shift.
+     * 
+     * @return La position de la touche Shift.
+     */
+    public Position getShift();
+
+    /**
+     * Retourne la position de la touche optionnelle.
+     * 
+     * @return La position de la touche optionnelle.
+     */
+    public Position getOption();
+
+    /**
+     * Recherche et retourne la position de repos pour un doigt donné basé sur la position spécifiée.
+     * 
+     * @param position La position actuelle de la touche.
+     * @return La position de repos pour le doigt correspondant.
+     * @throws IllegalArgumentException Si aucune position de repos n'est trouvée pour ce doigt.
+     */
+    public Position getFingerRest(Position position);
+
+    /**
      * Retourne la disposition du clavier sous forme de carte associant chaque caractère
      * à une touche et à sa position.
      * 
