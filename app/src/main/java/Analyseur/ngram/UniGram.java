@@ -48,13 +48,11 @@ public final class UniGram implements Ngram {
         return pair -> {
             String word = pair.getKey();
             Key key = workingLayout.findKey(word.charAt(0));
-            if (key == null) {
-                System.err.println("Caractère non trouvé dans le layout : " + word.charAt(0));
-                return false;
-            }
-            return (word.length() == 1) && 
-                   (!workingLayout.findKey(word.charAt(0)).isShift()) && 
-                   (!workingLayout.findKey(word.charAt(0)).isOptional());
+                if (key == null) {
+                    //System.err.println("Caractère non trouvé dans le layout : " + word.charAt(0));
+                    return false;
+                }
+            return (word.length() == 1) && (!workingLayout.findKey(word.charAt(0)).isShift()) &&(!workingLayout.findKey(word.charAt(0)).isOptional());
         };
     }
 

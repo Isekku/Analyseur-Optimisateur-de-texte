@@ -51,7 +51,7 @@ public final class ThreeGram implements Ngram {
             for (char c : word.toCharArray()) {
                 Key key = workingLayout.findKey(c);
                 if (key == null) {
-                    System.out.println("Caractère non trouvé dans le layout : " + c);
+                    //System.out.println("Caractère non trouvé dans le layout : " + c);
                     return false;
                 }
             

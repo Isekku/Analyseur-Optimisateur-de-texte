@@ -11,10 +11,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import Analyseur.ngram.BiGram;
+import Analyseur.ngram.ThreeGram;
+import Analyseur.ngram.UniGram;
 import layout.keyboard_layout.KeyboardLayout;
 import layout.keyboard_layout.KeyboardLayoutInterface;
 import layout.keyboard_layout.KeyboardLayoutLoader;
+import layout.layout_evaluation.LayoutEvaluator;
 import layout.layout_evaluation.Position;
+import utils.Pair;
 
 public class Analyseur {
 
@@ -78,7 +82,7 @@ public class Analyseur {
 
         
 
-        List<KeyboardLayoutInterface> layoutList = new LinkedList<>();
+        List<Pair<String, KeyboardLayoutInterface>> layoutList = new LinkedList<>();
         try (DirectoryStream<Path> fichiers = Files.newDirectoryStream(repertoireLayout)) {
             for (Path fichier : fichiers) {
                 if (Files.isRegularFile(fichier)){
@@ -86,7 +90,7 @@ public class Analyseur {
 
                     try {
                         temp = KeyboardLayoutLoader.initializeFromJSON(fichier.toString(), temp);
-                        layoutList.add(temp);
+                        layoutList.add(new Pair<>(fichier.toString(), temp));
                     } catch (Exception e) {
                         System.out.println(e);
                     }
@@ -95,21 +99,33 @@ public class Analyseur {
         } catch (Exception e) {
             e.printStackTrace();
         }
-
-        for(KeyboardLayoutInterface e : layoutList) System.out.println(e);
         
         //UniGram unGramme = new UniGram(azerty,listeAnalyseurs.get(i).filteredList());
         
         //ThreeGram troisGramme = new ThreeGram(azerty);
         
         for(int i=0;i<listeAnalyseurs.size();i++) {
-            listeAnalyseurs.get(i).print();
-            System.out.println("--------gram--------------");
-            BiGram biGramme = new BiGram(layoutList.getFirst(),listeAnalyseurs.get(i).filteredList());
-            
-            biGramme.getNgram().forEach(System.out::println);
-            System.out.println("--------analyseur--------------");
+            for(Pair<String, KeyboardLayoutInterface> k : layoutList){
+                System.out.println("Clavier : " + k.getKey() + ": ");
+                
+                BiGram biGramme = new BiGram(k.getValue() ,listeAnalyseurs.get(i).filteredList());
+                ThreeGram tgramme = new ThreeGram(k.getValue() ,listeAnalyseurs.get(i).filteredList());
+                UniGram uGramme = new UniGram(k.getValue() ,listeAnalyseurs.get(i).filteredList());
+                LayoutEvaluator test = new LayoutEvaluator(k.getValue());
+                
+                double finalscore = test.totalEvaluationScore(uGramme, biGramme, tgramme);
 
-        } 
+                System.out.println("Score pour corpus"+i+" : "+finalscore);
+            }
+        }
+
+        
+
+            
+        
+        
+        
+        
+        
     }
 }

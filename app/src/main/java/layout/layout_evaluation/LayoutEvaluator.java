@@ -2,12 +2,17 @@ package layout.layout_evaluation;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
+import Analyseur.ngram.BiGram;
+import Analyseur.ngram.Ngram;
+import Analyseur.ngram.ThreeGram;
+import Analyseur.ngram.UniGram;
 import layout.keyboard_layout.Key;
-import layout.keyboard_layout.KeyboardLayout;
 import layout.keyboard_layout.KeyboardLayoutInterface;
 import utils.Finger;
 import utils.Pair;
+
 
 /**
  * La classe LayoutEvaluator évalue les mouvements du clavier pour une disposition donnée.
@@ -322,35 +327,74 @@ public class LayoutEvaluator implements LayoutEvaluatorInterface {
     public List<Pair<MovementType, Double>> triGramIteration(Pair<String, Integer> gram) {
         List<Pair<MovementType, Double>> movements = new ArrayList<>();
 
-        String first; //= String.valueOf(trigram.charAt(0));
-        String second; //= String.valueOf(trigram.charAt(1));
-        String third; //= String.valueOf(trigram.charAt(2));
+        String first; 
+        String second; 
+        String third; 
     
-        Position firstPos; //= keyboardLayout.getLayout().get(first.charAt(0)).getValue();
-        Position secondPos; //= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
-        Position thirdPos; //= keyboardLayout.getLayout().get(third.charAt(0)).getValue();
+        Position firstPos; 
+        Position secondPos; 
+        Position thirdPos; 
 
         String trigram = gram.getKey();
+        
         if (trigram.length() != 3) {
             Key special = keyboardLayout.findKey(gram.getKey().charAt(0));
-            if(special.isShift()){
-                if(special.isOptional()){
-                    first = "opt";
-                    second = "maj";
-                    third = trigram;    
-                }else{
-                    first = "maj";
-                    second = String.valueOf(trigram.charAt(0));
-                    third = trigram;
-                    movements.addAll(biGramIteration(new Pair<>(first + second, gram.getValue())));
-                }
+            if(special.isShift()&&special.isOptional()){
+                first = "opt";
+                second = "maj";
+                third = trigram;
+                firstPos = keyboardLayout.getShift();
+                secondPos = keyboardLayout.getOption();
+                thirdPos = keyboardLayout.getLayout().get(third.charAt(0)).getValue();
             }
-        }
+            else if(special.isShift()){
+                    first = "maj";
+                    firstPos = keyboardLayout.getShift();
+                    second = String.valueOf(trigram.charAt(0));
+                    secondPos = keyboardLayout.getLayout().get(second.charAt(0)).getValue();
+                    third = String.valueOf(trigram.charAt(1));
+                    thirdPos= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
+            }
+            else if(special.isOptional()){
+                    first = "opt";
+                    firstPos = keyboardLayout.getOption();
+                    second = String.valueOf(trigram.charAt(0));
+                    secondPos = keyboardLayout.getLayout().get(second.charAt(0)).getValue();
+                    third = String.valueOf(trigram.charAt(1));
+                    thirdPos= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
 
-        // Vérifier les mouvements bigrammes pour les deux transitions
-        /*
-        movements.addAll(biGramIteration(new Pair<>(second + third, gram.getValue())));
+                    
+            }else{
+                Key special2 = keyboardLayout.findKey(gram.getKey().charAt(1));
+                    first = String.valueOf(trigram.charAt(0));
+                    if(special2.isShift()){
+                        first =String.valueOf(trigram.charAt(0));
+                        firstPos= keyboardLayout.getLayout().get(first.charAt(0)).getValue();
+                        second = "maj";
+                        secondPos = keyboardLayout.getShift();
+                        third = String.valueOf(trigram.charAt(1));
+                        thirdPos= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
+                    }else{
+                            first = String.valueOf(trigram.charAt(0));
+                            firstPos= keyboardLayout.getLayout().get(first.charAt(0)).getValue();
+                            second = "opt";
+                            secondPos = keyboardLayout.getOption();
+                            third = String.valueOf(trigram.charAt(1));
+                            thirdPos= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
+                        }
+                    }
+                }
+            
+        else{
+            first= String.valueOf(trigram.charAt(0));
+            second= String.valueOf(trigram.charAt(1));
+            third= String.valueOf(trigram.charAt(2));
     
+            firstPos= keyboardLayout.getLayout().get(first.charAt(0)).getValue();
+            secondPos= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
+            thirdPos= keyboardLayout.getLayout().get(third.charAt(0)).getValue();
+        }
+        
         // Vérifier les mouvements spécifiques aux trigrammes
         if (isBadRedirect(firstPos, first, secondPos, second, thirdPos, third)) {
             movements.add(new Pair<>(MovementType.BAD_REDIRECT, 
@@ -364,8 +408,49 @@ public class LayoutEvaluator implements LayoutEvaluatorInterface {
             movements.add(new Pair<>(MovementType.SAME_FINGER_SKIPGRAM, 
                 firstPos.distance(secondPos) + secondPos.distance(thirdPos)));
         }
-    */
+    
         return movements;
+    }
+    
+    public double nGramEvaluation(Ngram ngram){
+        double score = 0;
+
+        List<Pair<String, Integer>> parcourir = ngram.getNgram();
+        for(int i=0;i<parcourir.size();i++){
+            List<Pair<MovementType, Double>> movements;
+            if(ngram instanceof BiGram){
+                movements = biGramIteration(parcourir.get((i)));
+            }else {
+                
+                movements = triGramIteration(parcourir.get((i)));
+            }
+
+        // Parcourir chaque mouvement et additionner le score
+        for (Pair<MovementType, Double> movement : movements) {
+            score += (movement.getValue() * getMovementWeights().get(movement.getKey()))/ngram.getGram(i).getValue();
+        }
+        }
+        return score;
+    }
+
+    public double uniGramEvaluation(UniGram unigram){
+        double score = 0;
+
+        List<Pair<String, Integer>> parcourir = unigram.getNgram();
+        for(int i=0;i<parcourir.size();i++){
+            score  += uniGramIteration(unigram.getGram(i));
+        
+        }
+        return score;
+    }
+
+
+    public double totalEvaluationScore(UniGram uniGram, BiGram biGram, ThreeGram trigram) {
+        double scoreUniGram = uniGramEvaluation(uniGram);
+        double scoreBiGram = nGramEvaluation(biGram);
+        double scoreTriGram = nGramEvaluation(trigram);
+
+        return (scoreUniGram*0.2)/uniGram.getNgram().size() + (scoreBiGram*0.4)/biGram.getNgram().size() + (scoreTriGram*0.6)/trigram.getNgram().size() ;
     }
 
     /**
@@ -375,32 +460,18 @@ public class LayoutEvaluator implements LayoutEvaluatorInterface {
      * @throws UnsupportedOperationException Si la méthode n'est pas implémentée.
      */
     @Override
-    public Pair<MovementType, Double> getMovementWeights() {
-        throw new UnsupportedOperationException("Unimplemented method 'getMovementWeights'");
-    }
-
-    /**
-     * Méthode non implémentée pour définir le poids d'un type de mouvement.
-     * 
-     * @param type Le type de mouvement.
-     * @param weight Le poids du mouvement à définir.
-     * @throws UnsupportedOperationException Si la méthode n'est pas implémentée.
-     */
-    @Override
-    public void setWeight(MovementType type, double weight) {
-        throw new UnsupportedOperationException("Unimplemented method 'setWeight'");
-    }
-
-    /**
-     * Méthode non implémentée pour calculer l'équilibre des mains pour un n-gramme donné.
-     * 
-     * @param nGrams Le n-gramme à analyser.
-     * @param layout La disposition du clavier.
-     * @return Le score d'équilibre des mains.
-     * @throws UnsupportedOperationException Si la méthode n'est pas implémentée.
-     */
-    @Override
-    public double calculateHandBalance(Pair<String, Integer> nGrams, KeyboardLayout layout) {
-        throw new UnsupportedOperationException("Unimplemented method 'calculateHandBalance'");
+    public Map<MovementType, Double> getMovementWeights() {
+        return Map.of(
+            MovementType.SAME_FINGER_BIGRAM, 0.9,
+            MovementType.LATERAL_STRETCH_BIGRAM, 0.85,
+            MovementType.SCISSORS, 0.88,
+            MovementType.HAND_ALTERNATION, 0.2,
+            MovementType.INWARD_ROLL, 0.1,
+            MovementType.OUTWARD_ROLL, 0.3,
+            MovementType.BAD_REDIRECT, 0.95,
+            MovementType.REDIRECT, 0.75,
+            MovementType.SAME_FINGER_SKIPGRAM, 0.92,
+            MovementType.SIMPLE_UNIGRAM, 0.5
+        );
     }
 }

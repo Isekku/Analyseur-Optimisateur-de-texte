@@ -140,7 +140,7 @@ public class KeyboardLayout implements KeyboardLayoutInterface {
     @Override
     public Key findKey(char name) {
         if (!layout.containsKey(name)) {
-            System.out.println("Ne contient pas : " + "\"" + name + "\"");
+            //System.out.println("Ne contient pas : " + "\"" + name + "\"");
             return null;
         }
 

@@ -1,8 +1,8 @@
 package layout.layout_evaluation;
 
 import java.util.List;
+import java.util.Map;
 
-import layout.keyboard_layout.KeyboardLayout;
 import utils.Pair;
 
 /**
@@ -137,15 +137,6 @@ public interface LayoutEvaluatorInterface {
     public boolean isSFK(Position first, Position second, Position third);
 
     /**
-     * Calcule l'équilibre des mains basé sur des n-grams.
-     * 
-     * @param nGrams Les n-grams utilisés pour le calcul.
-     * @param layout La disposition du clavier.
-     * @return L'équilibre des mains calculé.
-     */
-    public double calculateHandBalance(Pair<String, Integer> nGrams, KeyboardLayout layout);
-
-    /**
      * Effectue une itération sur un unigramme.
      * 
      * @param gram Le gramme à itérer.
@@ -174,13 +165,5 @@ public interface LayoutEvaluatorInterface {
      * 
      * @return Un objet Pair contenant le type de mouvement et son poids associé.
      */
-    Pair<MovementType, Double> getMovementWeights();
-
-    /**
-     * Définit les poids associés aux types de mouvements.
-     * 
-     * @param type Le type de mouvement.
-     * @param weight Le poids associé à ce type de mouvement.
-     */
-    void setWeight(MovementType type, double weight);
+    Map<MovementType, Double> getMovementWeights();
 }
