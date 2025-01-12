@@ -15,7 +15,7 @@ import Analyseur.ngram.ThreeGram;
 import Analyseur.ngram.UniGram;
 import layout.KeyboardLayout;
 import layout.layout_evaluation.Position;
-import utils.Pair;
+
 import layout.layout_evaluation.LayoutEvaluator;
 
 public class Analyseur {
@@ -87,26 +87,25 @@ public class Analyseur {
             System.err.println("Problème lors de l'initialisation du clavier AZERTY: "+e);
         }
 
-        System.out.println(azerty.getLayout());
-        
-  
         
         for(int i=0;i<listeAnalyseurs.size();i++) {
-            listeAnalyseurs.get(i).print();
-            System.out.println("--------gram--------------");
+
+            BiGram biGramme = new BiGram(azerty,listeAnalyseurs.get(i).filteredList());
+            ThreeGram tgramme = new ThreeGram(azerty,listeAnalyseurs.get(i).filteredList());
+            UniGram uGramme = new UniGram(azerty,listeAnalyseurs.get(i).filteredList());
+            LayoutEvaluator test = new LayoutEvaluator(azerty);
+            
+            double finalscore = test.totalEvaluationScore(uGramme, biGramme, tgramme);
+
+            System.out.println("Score pour corpus"+i+" : "+finalscore);
             
             
-            //biGramme.getNgram().forEach(System.out::println);
-            System.out.println("--------analyseur--------------");
+        
 
         }
 
-        BiGram biGramme = new BiGram(azerty,listeAnalyseurs.get(3).filteredList());
-        ThreeGram tgramme = new ThreeGram(azerty,listeAnalyseurs.get(3).filteredList());
-        UniGram uGramme = new UniGram(azerty,listeAnalyseurs.get(3).filteredList());
+        
 
-        LayoutEvaluator test = new LayoutEvaluator(azerty);
-        test.totalEvaluationScore(uGramme, biGramme, tgramme);
             
         
         

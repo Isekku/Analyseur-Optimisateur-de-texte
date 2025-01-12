@@ -192,18 +192,18 @@ public class LayoutEvaluator implements LayoutEvaluatorInterface{
     public List<Pair<MovementType, Double>> triGramIteration(Pair<String, Integer> gram) {
         List<Pair<MovementType, Double>> movements = new ArrayList<>();
 
-        String first; //= String.valueOf(trigram.charAt(0));
-        String second; //= String.valueOf(trigram.charAt(1));
-        String third; //= String.valueOf(trigram.charAt(2));
+        String first; 
+        String second; 
+        String third; 
     
-        Position firstPos; //= keyboardLayout.getLayout().get(first.charAt(0)).getValue();
-        Position secondPos; //= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
-        Position thirdPos; //= keyboardLayout.getLayout().get(third.charAt(0)).getValue();
+        Position firstPos; 
+        Position secondPos; 
+        Position thirdPos; 
 
         String trigram = gram.getKey();
+        
         if (trigram.length() != 3) {
             Key special = keyboardLayout.findKey(gram.getKey().charAt(0));
-            Key special2 = keyboardLayout.findKey(gram.getKey().charAt(1));
             if(special.isShift()&&special.isOptional()){
                 first = "opt";
                 second = "maj";
@@ -218,7 +218,7 @@ public class LayoutEvaluator implements LayoutEvaluatorInterface{
                     second = String.valueOf(trigram.charAt(0));
                     secondPos = keyboardLayout.getLayout().get(second.charAt(0)).getValue();
                     third = String.valueOf(trigram.charAt(1));
-                    thirdPos= keyboardLayout.getLayout().get(second.charAt(1)).getValue();
+                    thirdPos= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
             }
             else if(special.isOptional()){
                     first = "opt";
@@ -226,10 +226,11 @@ public class LayoutEvaluator implements LayoutEvaluatorInterface{
                     second = String.valueOf(trigram.charAt(0));
                     secondPos = keyboardLayout.getLayout().get(second.charAt(0)).getValue();
                     third = String.valueOf(trigram.charAt(1));
-                    thirdPos= keyboardLayout.getLayout().get(second.charAt(1)).getValue();
+                    thirdPos= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
 
                     
             }else{
+                Key special2 = keyboardLayout.findKey(gram.getKey().charAt(1));
                     first = String.valueOf(trigram.charAt(0));
                     if(special2.isShift()){
                         first =String.valueOf(trigram.charAt(0));
@@ -237,15 +238,14 @@ public class LayoutEvaluator implements LayoutEvaluatorInterface{
                         second = "maj";
                         secondPos = keyboardLayout.getShift();
                         third = String.valueOf(trigram.charAt(1));
-                        thirdPos= keyboardLayout.getLayout().get(second.charAt(1)).getValue();
+                        thirdPos= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
                     }else{
-                        
                             first = String.valueOf(trigram.charAt(0));
                             firstPos= keyboardLayout.getLayout().get(first.charAt(0)).getValue();
                             second = "opt";
                             secondPos = keyboardLayout.getOption();
                             third = String.valueOf(trigram.charAt(1));
-                            thirdPos= keyboardLayout.getLayout().get(second.charAt(1)).getValue();
+                            thirdPos= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
                         }
                     }
                 }
@@ -256,11 +256,10 @@ public class LayoutEvaluator implements LayoutEvaluatorInterface{
             third= String.valueOf(trigram.charAt(2));
     
             firstPos= keyboardLayout.getLayout().get(first.charAt(0)).getValue();
-            secondPos= keyboardLayout.getLayout().get(second.charAt(1)).getValue();
-            thirdPos= keyboardLayout.getLayout().get(third.charAt(2)).getValue();
+            secondPos= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
+            thirdPos= keyboardLayout.getLayout().get(third.charAt(0)).getValue();
         }
         
-        // Vérifier les mouvements bigrammes pour les deux transitions
         // Vérifier les mouvements spécifiques aux trigrammes
         if (isBadRedirect(firstPos, first, secondPos, second, thirdPos, third)) {
             movements.add(new Pair<>(MovementType.BAD_REDIRECT, 
@@ -283,7 +282,13 @@ public class LayoutEvaluator implements LayoutEvaluatorInterface{
 
         List<Pair<String, Integer>> parcourir = ngram.getNgram();
         for(int i=0;i<parcourir.size();i++){
-            List<Pair<MovementType, Double>> movements = triGramIteration(parcourir.get((i)));
+            List<Pair<MovementType, Double>> movements;
+            if(ngram instanceof BiGram){
+                movements = biGramIteration(parcourir.get((i)));
+            }else {
+                
+                movements = triGramIteration(parcourir.get((i)));
+            }
 
         // Parcourir chaque mouvement et additionner le score
         for (Pair<MovementType, Double> movement : movements) {
@@ -293,13 +298,24 @@ public class LayoutEvaluator implements LayoutEvaluatorInterface{
         return score;
     }
 
+    public double uniGramEvaluation(UniGram unigram){
+        double score = 0;
+
+        List<Pair<String, Integer>> parcourir = unigram.getNgram();
+        for(int i=0;i<parcourir.size();i++){
+            score  += uniGramIteration(unigram.getGram(i));
+        
+        }
+        return score;
+    }
+
 
     public double totalEvaluationScore(UniGram uniGram, BiGram biGram, ThreeGram trigram) {
-        double scoreUniGram = nGramEvaluation(uniGram);
+        double scoreUniGram = uniGramEvaluation(uniGram);
         double scoreBiGram = nGramEvaluation(biGram);
         double scoreTriGram = nGramEvaluation(trigram);
 
-        return scoreUniGram*0.2 + scoreBiGram*0.4 + scoreTriGram*0.6 ;
+        return (scoreUniGram*0.2)/uniGram.getNgram().size() + (scoreBiGram*0.4)/biGram.getNgram().size() + (scoreTriGram*0.6)/trigram.getNgram().size() ;
     }
 
 
