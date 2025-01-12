@@ -10,18 +10,24 @@ public class Key {
     protected final char name;
     protected final boolean optional;
     protected final Finger finger;
+    protected final boolean rest;
     //certains characters sont possble avec une touche optionelle (la touche ctrl par exemple ou option sur mac )
 
-    public Key(boolean shift, char name, boolean optional,Finger finger) {
+    public Key(boolean shift, char name, boolean optional,Finger finger,boolean rest) {
         this.shift = shift;
         this.name = name;
         this.optional = optional;
         this.alphabetical = name >=97 && name <= 122; 
         this.finger = finger;
+        this.rest = rest;
     }
 
     public Finger getFinger(){
         return finger;
+    }
+
+    public boolean isRest(){
+        return rest;
     }
 
     public boolean isShift(){

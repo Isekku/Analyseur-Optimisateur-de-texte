@@ -26,19 +26,23 @@ public class KeyboardLayout {
 
         public static Finger getFinger(char s) {
             switch (s) {
-                case '1':
+                case '1','A':
                     return THUMB;
-                case '2':
+                case '2','B':
                     return INDEX;
-                case '3':
+                case '3','C':
                     return MIDDLE;
-                case '4':
+                case '4','D':
                     return RING;
-                case '5':
+                case '5','E':
                     return LITTLE;
                 default:
                     throw new IllegalArgumentException("Invalid finger: " + s);
             }
+        }
+
+        public static boolean isRest(char s){
+            return s >= 65 && s <=69;
         }
 
     }
@@ -59,7 +63,7 @@ public class KeyboardLayout {
         return layout.get(keyName).getValue();
     }
 
-    public void addKey(Character name , boolean shift,boolean optional, Position position,Finger finger) throws Exception {
+    public void addKey(Character name , boolean shift,boolean optional, Position position,Finger finger,boolean rest) throws Exception {
         if (layout.containsKey(name)) {
             System.err.println("Existe déjà:"+name);
         }
@@ -73,7 +77,7 @@ public class KeyboardLayout {
                 }
             }
         }
-        layout.put(name , new Pair<>(new Key(shift,name,optional,finger), position));
+        layout.put(name , new Pair<>(new Key(shift,name,optional,finger,rest), position));
     }
 
     public Key findKey(char name) {
@@ -98,11 +102,11 @@ public class KeyboardLayout {
         }
     
         for (int i = 0; i < row.length(); i++) {
-            addKey(row.charAt(i), false, false, new Position(numberRow, i),Finger.getFinger(finger.charAt(i)));
-            addKey(shiftRow.charAt(i), true, false, new Position(numberRow, i),Finger.getFinger(finger.charAt(i)));
+            addKey(row.charAt(i), false, false, new Position(numberRow, i),Finger.getFinger(finger.charAt(i)),Finger.isRest(finger.charAt(i)));
+            addKey(shiftRow.charAt(i), true, false, new Position(numberRow, i),Finger.getFinger(finger.charAt(i)),Finger.isRest(finger.charAt(i)));
             if (row.charAt(i) != '.') {
-                addKey(optionRow.charAt(i), false, true, new Position(numberRow, i),Finger.getFinger(finger.charAt(i)));
-                addKey(shiftOptionRow.charAt(i), true, true, new Position(numberRow, i),Finger.getFinger(finger.charAt(i)));
+                addKey(optionRow.charAt(i), false, true, new Position(numberRow, i),Finger.getFinger(finger.charAt(i)),Finger.isRest(finger.charAt(i)));
+                addKey(shiftOptionRow.charAt(i), true, true, new Position(numberRow, i),Finger.getFinger(finger.charAt(i)),Finger.isRest(finger.charAt(i)));
             }
         }
     }
@@ -112,7 +116,7 @@ public class KeyboardLayout {
         addRow("543222234555","azertyuiop^$", "AZERTYUIOP¨*","æÂê®†Úºîœπô€","ÆÅÊ‚™.ªïŒ∏Ô¥", 1);
         addRow("543222234555","qsdfghjklmù`", "QSDFGHJKLM%£","‡Ò∂ƒﬁÌÏÈ¬µÙ.","Ω∑∆·ﬂÎÍË|Ó‰.", 2);
         addRow("54322222345","<wxcvbn,;:=", ">WXCVBN?./+","≤‹≈©◊ß~∞…÷≠","≥›⁄¢√∫ı¿•\\±", 3);
-        addKey(' ',false,false,new Position(4,4),Finger.THUMB);
+        addKey(' ',false,false,new Position(4,4),Finger.THUMB,false);
     }
 
     

@@ -2,6 +2,8 @@ package layout.layout_evaluation;
 
 import java.util.List;
 import java.util.Map;
+
+import Analyseur.ngram.UniGram;
 import layout.KeyboardLayout;
 import utils.Pair;
 
@@ -31,6 +33,12 @@ interface LayoutEvaluatorInterface {
     public boolean isSFK(Position first, Position second,Position third);
   
     public double calculateHandBalance(Pair<String, Integer> nGrams, KeyboardLayout layout);
+
+    public double uniGramIteration(Pair<String, Integer> gram);
+
+    public List<Pair<MovementType,Double>> biGramIteration(Pair<String, Integer> gram);
+
+    public List<Pair<MovementType, Double>> triGramIteration(Pair<String, Integer> gram);
 
 
     Pair<MovementType, Double> getMovementWeights();

@@ -114,7 +114,10 @@ class LayoutEvaluator implements LayoutEvaluatorInterface{
         return first.isSameHand(5,second) && !(first.isSameHand(5,third));
     }
 
-   
+    @Override
+    public double uniGramIteration(Pair<String, Integer> gram){
+        return 1;
+    }
         
     
     
@@ -140,6 +143,18 @@ class LayoutEvaluator implements LayoutEvaluatorInterface{
     public double calculateHandBalance(Pair<String, Integer> nGrams, KeyboardLayout layout) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'calculateHandBalance'");
+    }
+
+    @Override
+    public List<Pair<MovementType, Double>> biGramIteration(Pair<String, Integer> gram) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'biGramIteration'");
+    }
+
+    @Override
+    public List<Pair<MovementType, Double>> triGramIteration(Pair<String, Integer> gram) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'triGramIteration'");
     }
 
     
