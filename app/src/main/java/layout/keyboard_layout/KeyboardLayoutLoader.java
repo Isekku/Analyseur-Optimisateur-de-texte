@@ -1,4 +1,4 @@
-package layout.layout_evaluation;
+package layout.keyboard_layout;
 
 import java.io.File;
 import java.io.IOException;
@@ -6,8 +6,7 @@ import java.io.IOException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import layout.keyboard_layout.KeyboardLayout;
-import layout.keyboard_layout.KeyboardLayoutInterface;
+import layout.layout_evaluation.Position;
 import utils.Finger;
 
 public class KeyboardLayoutLoader {

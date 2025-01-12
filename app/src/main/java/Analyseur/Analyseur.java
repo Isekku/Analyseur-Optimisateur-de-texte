@@ -13,7 +13,7 @@ import java.util.concurrent.Executors;
 import Analyseur.ngram.BiGram;
 import layout.keyboard_layout.KeyboardLayout;
 import layout.keyboard_layout.KeyboardLayoutInterface;
-import layout.layout_evaluation.KeyboardLayoutLoader;
+import layout.keyboard_layout.KeyboardLayoutLoader;
 import layout.layout_evaluation.Position;
 
 public class Analyseur {
