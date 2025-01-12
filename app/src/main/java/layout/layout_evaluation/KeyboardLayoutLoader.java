@@ -41,7 +41,7 @@ public class KeyboardLayoutLoader {
             keyboardLayout.addRow(fingers, row, shiftRow, optionRow, shiftOptionRow, numberRow);
         }
 
-        keyboardLayout.addKey(' ',false,false,new Position(4,4),Finger.THUMB);
+        keyboardLayout.addKey(' ',false,false,new Position(4,4),Finger.THUMB, false);
 
         return keyboardLayout;
     }
