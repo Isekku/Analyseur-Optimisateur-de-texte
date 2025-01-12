@@ -6,6 +6,7 @@ import java.util.Map;
 import Analyseur.ngram.BiGram;
 import Analyseur.ngram.Ngram;
 import Analyseur.ngram.UniGram;
+import layout.Key;
 import layout.KeyboardLayout;
 import utils.Pair;
 import layout.KeyboardLayout.Finger;
@@ -116,9 +117,122 @@ class LayoutEvaluator implements LayoutEvaluatorInterface{
 
     @Override
     public double uniGramIteration(Pair<String, Integer> gram){
-        return 1;
+        char key = gram.getKey().charAt(0);
+        Position pos  = keyboardLayout.getLayout().get(key).getValue();
+        Position restPos = keyboardLayout.getFingerRest(pos);
+
+        return pos.distance(restPos);
+    }
+
+    @Override
+    public List<Pair<MovementType, Double>> biGramIteration(Pair<String, Integer> gram) {
+        List<Pair<MovementType, Double>> movements = new ArrayList<>();
+        String bigram = gram.getKey();
+        // (maj + letter)
+        String first, second;
+        Position firstPos, secondPos;
+
+        Key special = keyboardLayout.findKey(gram.getKey().charAt(0));
+        
+        if (special.isShift()) {
+            //SI on a une majsucule 
+            first = "maj";
+            second = bigram;
+            firstPos = keyboardLayout.getLayout().get(bigram.charAt(0)).getValue();
+            secondPos = keyboardLayout.getShift();
+        } else if(special.isOptional()){
+            //SI on a une option
+            first = "opt";
+            second = bigram;
+            firstPos = keyboardLayout.getLayout().get(bigram.charAt(0)).getValue();
+            secondPos = keyboardLayout.getOption();
+        }else if (bigram.length() == 2) {
+            // Normal sinon 
+            first = String.valueOf(bigram.charAt(0));
+            second = String.valueOf(bigram.charAt(1));
+            firstPos = keyboardLayout.getLayout().get(first.charAt(0)).getValue();
+            secondPos = keyboardLayout.getLayout().get(second.charAt(0)).getValue();
+        } else {
+            return movements;  // Si c'est invalide la liste est vide 
+        }
+    
+        // Check for each movement type
+        if (isSFB(firstPos, first, secondPos, second)) {
+            movements.add(new Pair<>(MovementType.SAME_FINGER_BIGRAM, firstPos.distance(secondPos)));
+        }
+        
+        if (isLSB(firstPos, first, secondPos, second)) {
+            movements.add(new Pair<>(MovementType.LATERAL_STRETCH_BIGRAM, firstPos.distance(secondPos)));
+        }
+        
+        if (isScissors(firstPos, secondPos)) {
+            movements.add(new Pair<>(MovementType.SCISSORS, firstPos.distance(secondPos)));
+        }
+        
+        if (isHandAlternation(firstPos, first, secondPos, second)) {
+            movements.add(new Pair<>(MovementType.HAND_ALTERNATION, firstPos.distance(secondPos)));
+        }
+        
+        if (isInwardRoll(firstPos, first, secondPos, second)) {
+            movements.add(new Pair<>(MovementType.INWARD_ROLL, firstPos.distance(secondPos)));
+        }
+        
+        if (isOutwardRoll(firstPos, first, secondPos, second)) {
+            movements.add(new Pair<>(MovementType.OUTWARD_ROLL, firstPos.distance(secondPos)));
+        }
+    
+        return movements;
     }
         
+    @Override
+    public List<Pair<MovementType, Double>> triGramIteration(Pair<String, Integer> gram) {
+        List<Pair<MovementType, Double>> movements = new ArrayList<>();
+
+        String first; //= String.valueOf(trigram.charAt(0));
+        String second; //= String.valueOf(trigram.charAt(1));
+        String third; //= String.valueOf(trigram.charAt(2));
+    
+        Position firstPos; //= keyboardLayout.getLayout().get(first.charAt(0)).getValue();
+        Position secondPos; //= keyboardLayout.getLayout().get(second.charAt(0)).getValue();
+        Position thirdPos; //= keyboardLayout.getLayout().get(third.charAt(0)).getValue();
+
+        String trigram = gram.getKey();
+        if (trigram.length() != 3) {
+            Key special = keyboardLayout.findKey(gram.getKey().charAt(0));
+            if(special.isShift()){
+                if(special.isOptional()){
+                    first = "opt";
+                    second = "maj";
+                    third = trigram;    
+                }else{
+                    first = "maj";
+                    second = String.valueOf(trigram.charAt(0));
+                    third = trigram;
+                    movements.addAll(biGramIteration(new Pair<>(first + second, gram.getValue())));
+                }
+            }
+        }
+
+        // Vérifier les mouvements bigrammes pour les deux transitions
+        /*
+        movements.addAll(biGramIteration(new Pair<>(second + third, gram.getValue())));
+    
+        // Vérifier les mouvements spécifiques aux trigrammes
+        if (isBadRedirect(firstPos, first, secondPos, second, thirdPos, third)) {
+            movements.add(new Pair<>(MovementType.BAD_REDIRECT, 
+                firstPos.distance(secondPos) + secondPos.distance(thirdPos)));
+        }
+        if (isRedirect(firstPos, first, secondPos, second, thirdPos, third)) {
+            movements.add(new Pair<>(MovementType.REDIRECT, 
+                firstPos.distance(secondPos) + secondPos.distance(thirdPos)));
+        }
+        if (isSFK(firstPos, secondPos, thirdPos)) {
+            movements.add(new Pair<>(MovementType.SAME_FINGER_SKIPGRAM, 
+                firstPos.distance(secondPos) + secondPos.distance(thirdPos)));
+        }
+    */
+        return movements;
+    }
     
     
 
@@ -145,17 +259,9 @@ class LayoutEvaluator implements LayoutEvaluatorInterface{
         throw new UnsupportedOperationException("Unimplemented method 'calculateHandBalance'");
     }
 
-    @Override
-    public List<Pair<MovementType, Double>> biGramIteration(Pair<String, Integer> gram) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'biGramIteration'");
-    }
 
-    @Override
-    public List<Pair<MovementType, Double>> triGramIteration(Pair<String, Integer> gram) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'triGramIteration'");
-    }
+
+
 
     
 }

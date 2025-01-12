@@ -17,6 +17,14 @@ public class KeyboardLayout {
     final protected Position option;
     final protected Position shift;
 
+    public Position getShift(){
+        return shift;
+    }
+
+    public Position getOption(){
+        return option;
+    }
+
     public enum Finger {
         INDEX,
         MIDDLE,
@@ -40,6 +48,7 @@ public class KeyboardLayout {
                     throw new IllegalArgumentException("Invalid finger: " + s);
             }
         }
+
 
         public static boolean isRest(char s){
             return s >= 65 && s <=69;
@@ -80,6 +89,25 @@ public class KeyboardLayout {
         layout.put(name , new Pair<>(new Key(shift,name,optional,finger,rest), position));
     }
 
+    public Position getFingerRest(Position position) {
+        for (Map.Entry<Character, Pair<Key, Position>> entry : layout.entrySet()) {
+            if (entry.getValue().getValue().equals(position)) {
+                Key key = entry.getValue().getKey();
+                Finger finger = key.getFinger();
+                
+                // Chercher la position de repos pour ce doigt
+                for (Map.Entry<Character, Pair<Key, Position>> restEntry : layout.entrySet()) {
+                    Key restKey = restEntry.getValue().getKey();
+                    if (restKey.getFinger() == finger && restKey.isRest()) {
+                        return restEntry.getValue().getValue();
+                    }
+                }
+            }
+            
+        }
+        throw new IllegalArgumentException("Aucune position de repos trouvée pour la position : " + position);
+    }
+
     public Key findKey(char name) {
     
         if (!layout.containsKey(name)) {
@@ -110,7 +138,6 @@ public class KeyboardLayout {
             }
         }
     }
-
     public void initializeAZERTYforMac() throws Exception {
         addRow("5543222234555","@&é\"'(§è!çà)-", "#1234567890°_","•ë“‘{¶«¡Çø}—","Ÿ´„”’[å»ÛÁØ]–", 0);
         addRow("543222234555","azertyuiop^$", "AZERTYUIOP¨*","æÂê®†Úºîœπô€","ÆÅÊ‚™.ªïŒ∏Ô¥", 1);
