@@ -94,6 +94,7 @@ public class KeyboardLayout {
     public void addRow
     (String finger,String row, String shiftRow, String optionRow, String shiftOptionRow, int numberRow) throws Exception {
         if (row.length() != shiftRow.length() || row.length() != optionRow.length() || row.length() != shiftOptionRow.length() ||row.length() != finger.length()) {
+            System.out.println(numberRow + ": " + row.length() + "; " + shiftRow.length() + "; " + finger.length() + "; " + optionRow.length() + "; " + shiftOptionRow.length());
             throw new Exception("Les 6 rangées à précisées doivent être de même taille");
         }
     

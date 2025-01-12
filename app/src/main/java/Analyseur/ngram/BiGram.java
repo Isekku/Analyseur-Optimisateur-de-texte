@@ -1,15 +1,13 @@
 package Analyseur.ngram;
 
-import layout.Key;
-import utils.Pair;
-
 import java.util.List;
 import java.util.function.Predicate;
 
-
+import layout.Key;
 import layout.KeyboardLayout;
+import utils.Pair;
 
-public class BiGram implements Ngram{
+public final class BiGram implements Ngram{
     
     final KeyboardLayout workingLayout;
     final List<Pair<String,Integer>> gram;

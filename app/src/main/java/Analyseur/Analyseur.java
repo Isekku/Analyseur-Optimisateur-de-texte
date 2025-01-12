@@ -11,11 +11,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import Analyseur.ngram.BiGram;
-import Analyseur.ngram.ThreeGram;
-import Analyseur.ngram.UniGram;
 import layout.KeyboardLayout;
+import layout.layout_evaluation.KeyboardLayoutLoader;
 import layout.layout_evaluation.Position;
-import utils.Pair;
 
 public class Analyseur {
 
@@ -71,7 +69,7 @@ public class Analyseur {
         }
 
         // Afficher les résultats
-        for (CorpusAnalyserInterface e : listeAnalyseurs) e.print();
+        //for (CorpusAnalyserInterface e : listeAnalyseurs) e.print();
 
         
         
@@ -80,13 +78,14 @@ public class Analyseur {
         
 
         KeyboardLayout azerty = new KeyboardLayout(new Position(3, -1),new Position(4,11));
+        KeyboardLayout test = null;
         try{
-            azerty.initializeAZERTYforMac();
+            test = KeyboardLayoutLoader.initializeFromJSON(repertoire + "/KeyboardLayout/azertyMac.json", new Position(3, -1), new Position(4, 11));
         } catch (Exception e){
             System.err.println("Problème lors de l'initialisation du clavier AZERTY: "+e);
         }
 
-        System.out.println(azerty.getLayout());
+        System.out.println(test.getLayout());
         
         //UniGram unGramme = new UniGram(azerty,listeAnalyseurs.get(i).filteredList());
         
@@ -95,17 +94,12 @@ public class Analyseur {
         for(int i=0;i<listeAnalyseurs.size();i++) {
             listeAnalyseurs.get(i).print();
             System.out.println("--------gram--------------");
-            BiGram biGramme = new BiGram(azerty,listeAnalyseurs.get(i).filteredList());
+            BiGram biGramme = new BiGram(test,listeAnalyseurs.get(i).filteredList());
             
             biGramme.getNgram().forEach(System.out::println);
             System.out.println("--------analyseur--------------");
 
-        }
-            
-        
-        
-        
-        
+        } 
         
     }
 }

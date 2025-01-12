@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 import layout.KeyboardLayout;
 import utils.Pair;
 
-public interface Ngram {
+public sealed interface Ngram permits UniGram, BiGram, ThreeGram{
 
     Predicate<Pair<String,Integer>> isNgram();
 

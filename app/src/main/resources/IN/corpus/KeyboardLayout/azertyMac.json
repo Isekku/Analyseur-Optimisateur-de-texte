@@ -1,31 +1,35 @@
 {
     "rows": [
       {
-        "row": "@&é\\\"'(§è!çà)-",
+        "row": "@&é\"'(§è!çà)-",
         "shiftRow": "#1234567890°_",
-        "optionRow": "•ë\\\"'{¶«¡Çø}—",
-        "shiftOptionRow": "Ÿ´„\\\"'[å»ÛÁØ]–",
+        "fingers" : "5543b22b34555",
+        "optionRow": "•ë“‘{¶«¡Çø}—",
+        "shiftOptionRow": "Ÿ´„”’[å»ÛÁØ]–",
         "numberRow": 0
       },
       {
         "row": "azertyuiop^$",
         "shiftRow": "AZERTYUIOP¨*",
+        "fingers" : "543222234555",
         "optionRow": "æÂê®†Úºîœπô€",
-        "shiftOptionRow": "ÆÅÊ‚™.ªïŒ∏Ô¥",
+        "shiftOptionRow": "ÆÅÊ‚™ŸªïŒ∏Ô¥",
         "numberRow": 1
       },
       {
         "row": "qsdfghjklmù`",
         "shiftRow": "QSDFGHJKLM%£",
-        "optionRow": "‡Ò∂ƒﬁÌÏÈ¬µÙ.",
-        "shiftOptionRow": "Ω∑∆·ﬂÎÍË|Ó‰.",
+        "fingers" : "EDCB22BCDE55",
+        "optionRow": "‡Ò∂ƒﬁÌÏÈ¬µÙ@",
+        "shiftOptionRow": "Ω∑∆·ﬂÎÍË|Ó‰#",
         "numberRow": 2
       },
       {
         "row": "<wxcvbn,;:=",
         "shiftRow": ">WXCVBN?./+",
+        "fingers" : "54322222345",
         "optionRow": "≤‹≈©◊ß~∞…÷≠",
-        "shiftOptionRow": "≥›⁄¢√∫ı¿•\\\\±",
+        "shiftOptionRow": "≥›⁄¢√∫ı¿•\\±",
         "numberRow": 3
       }
     ]
