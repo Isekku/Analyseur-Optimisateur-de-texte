@@ -37,4 +37,6 @@ public interface CorpusAnalyserInterface {
      * triées par fréquence ou selon d'autres critères définis dans l'implémentation.
      */
     void print();
+
+    void saveToCSV();
 }

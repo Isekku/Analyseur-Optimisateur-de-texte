@@ -55,6 +55,7 @@ public class Analyseur {
                     }
                     synchronized (listeAnalyseurs) {
                         listeAnalyseurs.add(compte);
+                        compte.saveToCSV();
                     }
                 } catch (Exception e) {
                     System.err.println("Fichier invalide : " + chemin);

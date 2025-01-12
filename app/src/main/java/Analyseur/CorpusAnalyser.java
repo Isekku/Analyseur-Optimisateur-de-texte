@@ -1,5 +1,9 @@
 package Analyseur;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -98,5 +102,37 @@ public class CorpusAnalyser implements CorpusAnalyserInterface {
         System.out.println(name);
         l.forEach(System.out::println);
         System.out.println();
+    }
+
+    /**
+     * Enregistre les résultats de l'analyse sous forme de fichier CSV.
+     * Le fichier CSV contiendra les n-grams (ou autres éléments de type String) ainsi que leurs occurrences.
+     * Le nom du fichier est dérivé du nom de l'objet et se termine par "_analyse.csv".
+     * 
+     * Exemple de structure du fichier CSV :
+     * <pre>
+     * Ngram,Occurrences
+     * ngram_1,10
+     * ngram_2,5
+     * </pre>
+     * 
+     * Si une erreur se produit lors de la création ou de l'écriture du fichier CSV, 
+     * un message d'erreur est affiché dans la sortie d'erreur.
+     * 
+     * @throws IOException Si une erreur se produit lors de l'écriture dans le fichier.
+     */
+    @Override
+    public void saveToCSV() {
+        String lastElement = Paths.get(name).getFileName().toString();
+        String csvFileName = "src/main/resources/OUT/" + lastElement + "_analyse.csv";
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(csvFileName))) {
+            writer.write("Ngram,Occurrences\n");
+            for (Pair<String, Integer> entry : filteredList()) {
+                writer.write(entry.getKey() + "," + entry.getValue() + "\n");
+            }
+            System.out.println("Résultats enregistrés dans " + csvFileName);
+        } catch (IOException e) {
+            System.err.println("Erreur lors de l'enregistrement du fichier CSV : " + e.getMessage());
+        }
     }
 }
