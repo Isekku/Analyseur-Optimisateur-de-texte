@@ -1,7 +1,7 @@
-package layout;
+package layout.keyboard_layout;
 import java.util.Objects;
 
-import layout.KeyboardLayout.Finger;
+import utils.Finger;
 
 public class Key {
 

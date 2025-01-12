@@ -3,16 +3,16 @@ package Analyseur.ngram;
 import java.util.List;
 import java.util.function.Predicate;
 
-import layout.Key;
-import layout.KeyboardLayout;
+import layout.keyboard_layout.Key;
+import layout.keyboard_layout.KeyboardLayoutInterface;
 import utils.Pair;
 
 public final class BiGram implements Ngram{
     
-    final KeyboardLayout workingLayout;
+    final KeyboardLayoutInterface workingLayout;
     final List<Pair<String,Integer>> gram;
 
-    public BiGram (KeyboardLayout workinLayout, List<Pair<String,Integer>> ngram){
+    public BiGram (KeyboardLayoutInterface workinLayout, List<Pair<String,Integer>> ngram){
         this.workingLayout = workinLayout;
         this.gram = ngram(ngram);
     }

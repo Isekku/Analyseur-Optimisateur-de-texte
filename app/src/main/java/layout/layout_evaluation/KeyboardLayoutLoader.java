@@ -6,11 +6,12 @@ import java.io.IOException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import layout.KeyboardLayout;
-import layout.KeyboardLayout.Finger;
+import layout.keyboard_layout.KeyboardLayout;
+import layout.keyboard_layout.KeyboardLayoutInterface;
+import utils.Finger;
 
 public class KeyboardLayoutLoader {
-    public static KeyboardLayout initializeFromJSON(String jsonPath, Position shift, Position option) throws IOException, Exception {
+    public static KeyboardLayoutInterface initializeFromJSON(String jsonPath, Position shift, Position option, KeyboardLayoutInterface keyboardLayout) throws IOException, Exception {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode rootNode = mapper.readTree(new File(jsonPath));
 
@@ -18,7 +19,6 @@ public class KeyboardLayoutLoader {
             throw new Exception("Le JSON doit contenir un tableau 'rows'");
         }
 
-        KeyboardLayout keyboardLayout = new KeyboardLayout(shift, option);
         JsonNode rowsNode = rootNode.get("rows");
 
         for (JsonNode rowNode : rowsNode) {
@@ -41,7 +41,7 @@ public class KeyboardLayoutLoader {
             keyboardLayout.addRow(fingers, row, shiftRow, optionRow, shiftOptionRow, numberRow);
         }
 
-        keyboardLayout.addKey(' ',false,false,new Position(4,4),Finger.THUMB, false);
+        keyboardLayout.addKey(' ',false,false,new Position(4,4), Finger.THUMB, false);
 
         return keyboardLayout;
     }

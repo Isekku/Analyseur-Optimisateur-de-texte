@@ -1,14 +1,10 @@
 package layout.layout_evaluation;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import Analyseur.ngram.BiGram;
-import Analyseur.ngram.Ngram;
-import Analyseur.ngram.UniGram;
-import layout.KeyboardLayout;
+
+import layout.keyboard_layout.KeyboardLayout;
+import utils.Finger;
 import utils.Pair;
-import layout.KeyboardLayout.Finger;
 
 
 class LayoutEvaluator implements LayoutEvaluatorInterface{

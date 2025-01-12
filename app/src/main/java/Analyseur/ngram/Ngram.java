@@ -1,12 +1,9 @@
 package Analyseur.ngram;
 
-import layout.Key;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-
-import layout.KeyboardLayout;
 import utils.Pair;
 
 public sealed interface Ngram permits UniGram, BiGram, ThreeGram{

@@ -1,7 +1,8 @@
-package layout;
+package layout.keyboard_layout;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -9,43 +10,14 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import layout.layout_evaluation.Position;
+import utils.Finger;
 import utils.Pair;
 
-public class KeyboardLayout {
+public class KeyboardLayout implements KeyboardLayoutInterface{
 
     protected ConcurrentHashMap<Character,Pair<Key,Position>> layout;
     final protected Position option;
     final protected Position shift;
-
-    public enum Finger {
-        INDEX,
-        MIDDLE,
-        RING,
-        LITTLE,
-        THUMB;
-
-        public static Finger getFinger(char s) {
-            switch (s) {
-                case '1','A':
-                    return THUMB;
-                case '2','B':
-                    return INDEX;
-                case '3','C':
-                    return MIDDLE;
-                case '4','D':
-                    return RING;
-                case '5','E':
-                    return LITTLE;
-                default:
-                    throw new IllegalArgumentException("Invalid finger: " + s);
-            }
-        }
-
-        public static boolean isRest(char s){
-            return s >= 65 && s <=69;
-        }
-
-    }
 
     // Constructeur pour initialiser la map
     public KeyboardLayout(Position shift,Position option) {
@@ -55,15 +27,15 @@ public class KeyboardLayout {
     }
 
     // Méthode pour obtenir une copie de la map
-    public ConcurrentHashMap<Character, Pair<Key,Position>> getLayout() {
-        return new ConcurrentHashMap<Character, Pair<Key,Position>>(layout);
+    public HashMap<Character, Pair<Key,Position>> getLayout() {
+        return new HashMap<>(layout);
     }
 
     public Position getPosition(char keyName){
         return layout.get(keyName).getValue();
     }
 
-    public void addKey(Character name , boolean shift,boolean optional, Position position,Finger finger,boolean rest) throws Exception {
+    public void addKey(Character name , boolean shift,boolean optional, Position position, Finger finger,boolean rest) throws Exception {
         if (layout.containsKey(name)) {
             System.err.println("Existe déjà:"+name);
         }
@@ -95,6 +67,7 @@ public class KeyboardLayout {
         return pair.getKey();
     }
 
+    @Override
     public void addRow
     (String finger,String row, String shiftRow, String optionRow, String shiftOptionRow, int numberRow) throws Exception {
         if (row.length() != shiftRow.length() || row.length() != optionRow.length() || row.length() != shiftOptionRow.length() ||row.length() != finger.length()) {

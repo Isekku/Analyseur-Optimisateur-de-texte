@@ -11,7 +11,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import Analyseur.ngram.BiGram;
-import layout.KeyboardLayout;
+import layout.keyboard_layout.KeyboardLayout;
+import layout.keyboard_layout.KeyboardLayoutInterface;
 import layout.layout_evaluation.KeyboardLayoutLoader;
 import layout.layout_evaluation.Position;
 
@@ -77,10 +78,10 @@ public class Analyseur {
 
         
 
-        KeyboardLayout azerty = new KeyboardLayout(new Position(3, -1),new Position(4,11));
-        KeyboardLayout test = null;
+        KeyboardLayoutInterface azerty = new KeyboardLayout(new Position(3, -1),new Position(4,11));
+        KeyboardLayoutInterface test = null;
         try{
-            test = KeyboardLayoutLoader.initializeFromJSON(repertoire + "/KeyboardLayout/azertyMac.json", new Position(3, -1), new Position(4, 11));
+            test = KeyboardLayoutLoader.initializeFromJSON(repertoire + "/KeyboardLayout/azertyMac.json", new Position(3, -1), new Position(4, 11), azerty);
         } catch (Exception e){
             System.err.println("Problème lors de l'initialisation du clavier AZERTY: "+e);
         }
