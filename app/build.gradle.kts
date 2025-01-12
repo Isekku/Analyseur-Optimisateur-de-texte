@@ -1,29 +1,35 @@
 plugins {
-    // Appliquer le plugin Java pour gérer les sources et les tests
+    // Apply the application plugin to add support for building a CLI application in Java.
     application
 }
 
 repositories {
-    // Utilise Maven Central pour résoudre les dépendances
+    // Use Maven Central for resolving dependencies.
     mavenCentral()
 }
 
 dependencies {
-    // Exemple de dépendance, tu peux ajouter les tiennes
+    // This dependency is used by the application.
+    implementation(libs.guava)
     implementation("com.fasterxml.jackson.core:jackson-databind:2.15.0")
+    
+    testImplementation(files("libs/gunit.jar"))
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.3")
+    testImplementation("org.mockito:mockito-core:5.7.0")
+    testImplementation("org.mockito:mockito-junit-jupiter:5.7.0") // Pour utiliser avec JUnit 5
 }
 
 testing {
     suites {
-        // Configurer le test suite intégré
+        // Configure the built-in test suite
         val test by getting(JvmTestSuite::class) {
-            // Utilise le framework de test JUnit Jupiter
+            // Use JUnit Jupiter test framework
             useJUnitJupiter("5.10.3")
         }
     }
 }
 
-// Appliquer une chaîne d'outils Java spécifique pour faciliter le travail sur différents environnements
+// Apply a specific Java toolchain to ease working on different environments.
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
@@ -31,23 +37,6 @@ java {
 }
 
 application {
-    // Définir la classe principale pour l'application
+    // Define the main class for the application.
     mainClass = "Analyseur/Analyseur"
 }
-
-// Ajouter la tâche Javadoc pour générer la documentation
-tasks.register("generateJavadoc", Javadoc::class) {
-    // Spécifie les fichiers source à inclure
-    source = sourceSets["main"].allJava
-    classpath = sourceSets["main"].compileClasspath
-    destinationDir = file("$buildDir/docs/javadoc")
-
-    // Ajouter des options pour la tâche Javadoc
-    options {
-        // Titre personnalisé pour la Javadoc
-        header = "My Project API Documentation"
-        // Désactiver le contrôle de doclint et activer l'option quiet
-        encoding = "UTF-8" // Utilisation correcte de 'encoding'
-    }
-}
-
