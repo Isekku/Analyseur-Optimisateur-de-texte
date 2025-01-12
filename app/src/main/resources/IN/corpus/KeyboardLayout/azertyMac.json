@@ -1,0 +1,32 @@
+{
+    "rows": [
+      {
+        "row": "@&é\\\"'(§è!çà)-",
+        "shiftRow": "#1234567890°_",
+        "optionRow": "•ë\\\"'{¶«¡Çø}—",
+        "shiftOptionRow": "Ÿ´„\\\"'[å»ÛÁØ]–",
+        "numberRow": 0
+      },
+      {
+        "row": "azertyuiop^$",
+        "shiftRow": "AZERTYUIOP¨*",
+        "optionRow": "æÂê®†Úºîœπô€",
+        "shiftOptionRow": "ÆÅÊ‚™.ªïŒ∏Ô¥",
+        "numberRow": 1
+      },
+      {
+        "row": "qsdfghjklmù`",
+        "shiftRow": "QSDFGHJKLM%£",
+        "optionRow": "‡Ò∂ƒﬁÌÏÈ¬µÙ.",
+        "shiftOptionRow": "Ω∑∆·ﬂÎÍË|Ó‰.",
+        "numberRow": 2
+      },
+      {
+        "row": "<wxcvbn,;:=",
+        "shiftRow": ">WXCVBN?./+",
+        "optionRow": "≤‹≈©◊ß~∞…÷≠",
+        "shiftOptionRow": "≥›⁄¢√∫ı¿•\\\\±",
+        "numberRow": 3
+      }
+    ]
+  }

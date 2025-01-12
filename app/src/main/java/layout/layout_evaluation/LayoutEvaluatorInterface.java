@@ -1,9 +1,7 @@
 package layout.layout_evaluation;
+
 import java.util.List;
-
-
 import java.util.Map;
-
 import layout.KeyboardLayout;
 import utils.Pair;
 
@@ -17,36 +15,26 @@ interface LayoutEvaluatorInterface {
         INWARD_ROLL,             // Roulement vers l'intérieur
         OUTWARD_ROLL,            // Roulement vers l'extérieur
         BAD_REDIRECT,            // Mauvaise redirection (sans index)
+        REDIRECT,               // Redirection acec index
         SAME_FINGER_SKIPGRAM,    // Même doigt avec une touche entre les deux
-        LEFT_HAND_USAGE,         // Utilisation main gauche
-        RIGHT_HAND_USAGE         // Utilisation main droite
+        SIMPLE_UNIGRAM,         // Cas simple dans les un gramme 
     }
 
-    public record ScoringWeights(
-            double monogramWeight,
-            double bigramWeight,
-            double trigramWeight
-    ) {}
+    public boolean isLSB(Position first,String firstname, Position second, String secondname);
+    public boolean isSFB(Position first,String firstname,Position second,String secondname);
+    public boolean isScissors(Position first, Position second);
+    public boolean isHandAlternation(Position first,String firstname, Position second, String secondname);
+    public boolean isInwardRoll(Position first,String firstname, Position second, String secondname);
+    public boolean isOutwardRoll(Position first,String firstname, Position second, String secondname);
+    public boolean isBadRedirect(Position first,String firstname, Position second, String secondname,Position third,String thirdname);
+    public boolean isRedirect(Position first,String firstname, Position second, String secondname,Position third,String thirdname);
+    public boolean isSFK(Position first, Position second,Position third);
+  
+    public double calculateHandBalance(Pair<String, Integer> nGrams, KeyboardLayout layout);
 
 
-    boolean isTrigram(String s,KeyboardLayout layout);
-    boolean isBigram(String s,KeyboardLayout layout);
-
-
-    //Permet de verifier si un trigramme devient un 4gramme a cause de l'utilisation de la majuscule
-    boolean isToBigForLayout(String s,KeyboardLayout layout);
-
-    boolean isCapsLetter(char c);
-
-    double evaluate(List<Pair<String, Integer>> corpusList,KeyboardLayout layout);
-
-    int realSize(String s, KeyboardLayout layout);
-
-    Map<MovementType, Double> getMovementWeights();
-
+    Pair<MovementType, Double> getMovementWeights();
 
     void setWeight(MovementType type, double weight);
 
-
-    Map<MovementType, Integer> getMovementCounts();
 }

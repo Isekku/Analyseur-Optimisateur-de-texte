@@ -10,7 +10,11 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import Analyseur.ngram.BiGram;
+import Analyseur.ngram.ThreeGram;
+import Analyseur.ngram.UniGram;
 import layout.KeyboardLayout;
+import layout.layout_evaluation.Position;
 import utils.Pair;
 
 public class Analyseur {
@@ -75,7 +79,7 @@ public class Analyseur {
 
         
 
-        KeyboardLayout azerty = new KeyboardLayout();
+        KeyboardLayout azerty = new KeyboardLayout(new Position(3, -1),new Position(4,11));
         try{
             azerty.initializeAZERTYforMac();
         } catch (Exception e){
@@ -84,17 +88,16 @@ public class Analyseur {
 
         System.out.println(azerty.getLayout());
         
-        UniGram unGramme = new UniGram(azerty);
-        BiGram biGramme = new BiGram(azerty);
-        ThreeGram troisGramme = new ThreeGram(azerty);
+        //UniGram unGramme = new UniGram(azerty,listeAnalyseurs.get(i).filteredList());
+        
+        //ThreeGram troisGramme = new ThreeGram(azerty);
         
         for(int i=0;i<listeAnalyseurs.size();i++) {
             listeAnalyseurs.get(i).print();
             System.out.println("--------gram--------------");
-            List<Pair<String,Integer>> test = listeAnalyseurs.get(i).filteredList();
-            List<Pair<String,Integer>> tgram = troisGramme.ngram(test);
+            BiGram biGramme = new BiGram(azerty,listeAnalyseurs.get(i).filteredList());
             
-            tgram.forEach(System.out::println);
+            biGramme.getNgram().forEach(System.out::println);
             System.out.println("--------analyseur--------------");
 
         }

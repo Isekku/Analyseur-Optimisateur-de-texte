@@ -17,6 +17,10 @@ public class Pair<K, V> {
         return value;
     }
 
+    public Pair<K,V> copy(){
+        return new Pair<K,V>(key, value);
+    }
+
     @Override
     public String toString() {
         return "(" + key.toString() + ", " + value.toString() + ")";
