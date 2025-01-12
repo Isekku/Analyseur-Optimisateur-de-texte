@@ -2,7 +2,7 @@
 
 # Analyseur de texte et optimisateur de disposition clavier
 
-## Participants
+## Auteurs
 - Sékou Cissé
 - Jules Péris
 
@@ -64,43 +64,18 @@ Assurez-vous d'avoir les dépendances suivantes :
 
 ### Évaluation d'un Layout
 
-Vous pouvez fournir des jsons pour fournir vos clavier dans 
+Vous pouvez fournir des jsons pour fournir vos clavier dans `resources/IN/KeyboardLayout`
 
-### Exemple d'Utilisation :
+### Donner un corpus :
 
-```java
-KeyboardLayout layout = new KeyboardLayout();
-// Exemple d'initialisation du layout avec des positions spécifiques de touches
-LayoutEvaluator evaluator = new LayoutEvaluator(layout);
-Pair<String, Integer> gram = new Pair<>("ab", 1); // Exemple de bigramme
-List<Pair<MovementType, Double>> movements = evaluator.biGramIteration(gram);
+Ajoutez des corpus dans `resources/IN/corpus`
 
-for (Pair<MovementType, Double> movement : movements) {
-    System.out.println("Movement: " + movement.getKey() + ", Distance: " + movement.getValue());
-}
-```
 
-## Contribuer
 
-Si vous souhaitez contribuer au projet, vous pouvez forker le repository et proposer des pull requests avec vos modifications.
+## Récuperer les ngrams :
 
-## Auteurs
+Récuperer les en CSV dans `resources/OUT/Ngram`
 
-- **Sékou Cissé** – Responsable de la mise en œuvre de l'évaluation des mouvements.
-- **Jules Péris** – Responsable de l'analyse des trigrammes et de la gestion des modificateurs.
 
-## License
 
-Ce projet est sous licence MIT – voir le fichier [LICENSE](LICENSE) pour plus d'informations.
 
----
-
-### Explications supplémentaires
-
-1. **Partie "Participants"** : En haut du README, les noms des participants sont mentionnés pour indiquer leur contribution au projet.
-   
-2. **Fonctionnalités** : Cette section explique brièvement ce que le code fait, notamment la manière dont il analyse les mouvements entre les touches du clavier et les différents types de mouvements que le programme peut détecter.
-
-3. **Installation et utilisation** : Des instructions sur la façon de cloner le repository, de configurer l'environnement, et un exemple d'utilisation de la classe `LayoutEvaluator`.
-
-N'hésitez pas à me dire si vous souhaitez ajouter plus de détails ou personnaliser certaines parties.
