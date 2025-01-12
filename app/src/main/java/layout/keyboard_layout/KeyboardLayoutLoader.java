@@ -10,7 +10,7 @@ import layout.layout_evaluation.Position;
 import utils.Finger;
 
 public class KeyboardLayoutLoader {
-    public static KeyboardLayoutInterface initializeFromJSON(String jsonPath, Position shift, Position option, KeyboardLayoutInterface keyboardLayout) throws IOException, Exception {
+    public static KeyboardLayoutInterface initializeFromJSON(String jsonPath, KeyboardLayoutInterface keyboardLayout) throws IOException, Exception {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode rootNode = mapper.readTree(new File(jsonPath));
 

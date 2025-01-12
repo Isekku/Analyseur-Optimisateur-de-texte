@@ -19,12 +19,13 @@ import layout.layout_evaluation.Position;
 public class Analyseur {
 
     public static void main(String[] args) {
-        Path repertoire = Paths.get("src/main/resources/IN/corpus");
+        Path repertoireCorpus = Paths.get("src/main/resources/IN/corpus");
+        Path repertoireLayout = Paths.get("src/main/resources/IN/KeyboardLayout");
         List<Path> listeCorpus = new LinkedList<>();
         List<CorpusAnalyserInterface> listeAnalyseurs = new LinkedList<>();
 
         // Collecte des fichiers dans le répertoire
-        try (DirectoryStream<Path> fichiers = Files.newDirectoryStream(repertoire)) {
+        try (DirectoryStream<Path> fichiers = Files.newDirectoryStream(repertoireCorpus)) {
             for (Path fichier : fichiers) {
                 if (Files.isRegularFile(fichier)) listeCorpus.add(fichier);
             }
@@ -71,22 +72,30 @@ public class Analyseur {
 
         // Afficher les résultats
         //for (CorpusAnalyserInterface e : listeAnalyseurs) e.print();
-
-        
         
         System.out.println("========================");
 
         
 
-        KeyboardLayoutInterface azerty = new KeyboardLayout(new Position(3, -1),new Position(4,11));
-        KeyboardLayoutInterface test = null;
-        try{
-            test = KeyboardLayoutLoader.initializeFromJSON(repertoire + "/KeyboardLayout/azertyMac.json", new Position(3, -1), new Position(4, 11), azerty);
-        } catch (Exception e){
-            System.err.println("Problème lors de l'initialisation du clavier AZERTY: "+e);
+        List<KeyboardLayoutInterface> layoutList = new LinkedList<>();
+        try (DirectoryStream<Path> fichiers = Files.newDirectoryStream(repertoireLayout)) {
+            for (Path fichier : fichiers) {
+                if (Files.isRegularFile(fichier)){
+                    KeyboardLayoutInterface temp = new KeyboardLayout(new Position(3, -1),new Position(4,11));
+
+                    try {
+                        temp = KeyboardLayoutLoader.initializeFromJSON(fichier.toString(), temp);
+                        layoutList.add(temp);
+                    } catch (Exception e) {
+                        System.out.println(e);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
 
-        System.out.println(test.getLayout());
+        for(KeyboardLayoutInterface e : layoutList) System.out.println(e);
         
         //UniGram unGramme = new UniGram(azerty,listeAnalyseurs.get(i).filteredList());
         
@@ -95,12 +104,11 @@ public class Analyseur {
         for(int i=0;i<listeAnalyseurs.size();i++) {
             listeAnalyseurs.get(i).print();
             System.out.println("--------gram--------------");
-            BiGram biGramme = new BiGram(test,listeAnalyseurs.get(i).filteredList());
+            BiGram biGramme = new BiGram(layoutList.getFirst(),listeAnalyseurs.get(i).filteredList());
             
             biGramme.getNgram().forEach(System.out::println);
             System.out.println("--------analyseur--------------");
 
         } 
-        
     }
 }
